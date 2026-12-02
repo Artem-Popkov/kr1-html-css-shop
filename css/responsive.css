@@ -282,6 +282,37 @@
   }
 }
 
+/* ПР14: компактный фильтр на телефоне — товары начинаются раньше. */
+@media (max-width: 767px) {
+  .catalog-filters {
+    padding: 18px 20px;
+  }
+  .catalog-filters h2 {
+    margin-bottom: 10px;
+  }
+  .catalog-filters > a:not(.text-link) {
+    display: inline-flex;
+    gap: 10px;
+    margin-right: 16px;
+    padding: 8px 0;
+  }
+  .catalog-filters hr,
+  .catalog-filters p {
+    display: none;
+  }
+  .catalog-filters .text-link {
+    margin-top: 8px;
+    font-size: 12px;
+  }
+  .catalog-layout {
+    gap: 24px;
+  }
+  .catalog-filters .text-link {
+    display: block;
+    width: fit-content;
+  }
+}
+
 /* Компактная шапка без дополнительной рекламной полосы. */
 .site-header__inner {
   padding-block: 12px;
