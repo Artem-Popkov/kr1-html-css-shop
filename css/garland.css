@@ -1,0 +1,179 @@
+/* Гирлянда привязана к исходному кадру 1536 × 1024, а не к экрану. */
+.hero__inner {
+  position: relative;
+  z-index: 2;
+}
+.hero__picture {
+  left: 28%;
+}
+.hero__picture img {
+  object-position: center top;
+}
+.hero-lights {
+  position: absolute;
+  max-width: none;
+  overflow: visible;
+  pointer-events: none;
+  z-index: 1;
+  opacity: 0;
+}
+.hero.is-lights-ready .hero-lights {
+  opacity: 1;
+}
+.spiral-wire {
+  fill: none;
+  stroke: #ffda83;
+  stroke-width: 1.1;
+  stroke-opacity: 0.5;
+  stroke-dasharray: 1;
+  stroke-dashoffset: 1;
+}
+.garland-bulb {
+  opacity: 0;
+}
+.bulb-glow {
+  fill: url(#tree-bulb-glow);
+}
+.bulb-core {
+  fill: #fff4cf;
+}
+.bulb-back {
+  --bulb-strength: 0.3;
+}
+.bulb-front {
+  --bulb-strength: 1;
+}
+.hero-star {
+  opacity: 0;
+  transform-box: fill-box;
+  transform-origin: center;
+}
+.star-body {
+  fill: #ffdd82;
+  stroke: #fff2c9;
+  stroke-width: 1.2;
+  filter: drop-shadow(0 0 5px #ffd271) drop-shadow(0 0 14px #e9b64b);
+}
+.hero-replay {
+  position: absolute;
+  right: 24px;
+  bottom: 24px;
+  z-index: 3;
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  padding: 10px 15px;
+  min-height: 42px;
+  border: 1px solid #e0cc98;
+  border-radius: 3px;
+  background: #f9f5e9ed;
+  color: #304b35;
+  font-size: 12px;
+  box-shadow: 0 2px 12px #253a2310;
+}
+.hero-replay:hover {
+  background: #fff8df;
+}
+.hero-replay .sprig-icon {
+  width: 27px;
+  height: 20px;
+  flex-basis: 27px;
+}
+@media (prefers-reduced-motion: no-preference) {
+  .is-lights-ready .spiral-wire {
+    animation: spiral-unroll 5.8s 0.15s linear forwards;
+  }
+  .is-lights-ready .garland-bulb {
+    animation: bulb-wake 0.9s ease-out both;
+    animation-delay: var(--light-delay);
+  }
+  .is-lights-ready .hero-star {
+    animation: star-wake 1.6s 6.1s ease-out both;
+  }
+  @keyframes spiral-unroll {
+    to {
+      stroke-dashoffset: 0;
+    }
+  }
+  @keyframes bulb-wake {
+    from {
+      opacity: 0;
+    }
+    to {
+      opacity: var(--bulb-strength);
+    }
+  }
+  @keyframes star-wake {
+    0% {
+      opacity: 0;
+      transform: scale(0.65);
+    }
+    65% {
+      opacity: 1;
+      transform: scale(1.08);
+    }
+    100% {
+      opacity: 1;
+      transform: scale(1);
+    }
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .hero.is-lights-ready .garland-bulb {
+    opacity: var(--bulb-strength);
+  }
+  .hero.is-lights-ready .hero-star {
+    opacity: 1;
+  }
+  .hero.is-lights-ready .spiral-wire {
+    stroke-dashoffset: 0;
+  }
+  .hero-replay {
+    display: none;
+  }
+}
+/* На телефоне дерево получает отдельное место под текстом. */
+@media (max-width: 639px) {
+  .hero {
+    min-height: 1080px;
+    background: #f2efe5;
+  }
+  .hero__picture {
+    top: 430px;
+  }
+  .hero__picture {
+    left: 0;
+  }
+  .hero__picture img {
+    object-position: 67% center;
+  }
+  .hero__inner {
+    padding-top: 32px;
+    padding-bottom: 650px;
+  }
+  .hero h1 {
+    font-size: 56px;
+  }
+  .hero::after {
+    background: linear-gradient(
+      180deg,
+      #f2efe5 0,
+      #f2efe5 32%,
+      #f2efe5dd 41%,
+      #f2efe500 58%
+    );
+  }
+  .hero__copy {
+    max-width: 380px;
+  }
+  .hero__copy p:not(.eyebrow) {
+    font-size: 14px;
+  }
+  .hero__note {
+    margin-top: 16px;
+  }
+  .hero-replay {
+    right: 20px;
+    bottom: 44px;
+  }
+}
