@@ -671,18 +671,21 @@ details p {
   font-size: clamp(44px, 6vw, 66px);
 }
 .product-facts {
-  display: flex;
-  gap: 10px;
-  flex-wrap: wrap;
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, max-content));
+  gap: 10px 28px;
   margin: 24px 0;
 }
-.product-facts span {
-  padding: 5px 10px;
-  border: 1px solid var(--line);
-  font-size: 11px;
+.product-facts dt {
+  color: var(--muted);
+  font-size: 12px;
+}
+.product-facts dd {
+  margin: 3px 0 0;
+  font-size: 14px;
 }
 .size-picker legend {
-  font-size: 12px;
+  font-size: 14px;
 }
 .size-options {
   display: flex;
@@ -699,18 +702,36 @@ details p {
   height: 1px;
 }
 .size-choice label {
-  display: block;
-  min-width: 68px;
-  text-align: center;
-  padding: 10px 12px;
-  border: 1px solid #aebaa7;
-  font-size: 13px;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  min-height: 44px;
+  padding: 8px 13px;
+  border: 1px solid #829586;
+  border-radius: 7px;
+  background: var(--white);
+  font-size: 14px;
+  font-weight: 600;
   cursor: pointer;
+}
+.size-choice label::before {
+  content: "";
+  width: 14px;
+  height: 14px;
+  border: 1px solid currentColor;
+  border-radius: 50%;
+}
+.variant-input:not(:checked) + label:hover {
+  background: var(--soft);
+  border-color: var(--ink);
 }
 .variant-input:checked + label {
   background: var(--green);
   border-color: var(--green);
   color: white;
+}
+.variant-input:checked + label::before {
+  background: radial-gradient(circle, currentColor 0 37%, transparent 42%);
 }
 .variant-input:focus-visible + label {
   outline: 3px solid var(--accent);

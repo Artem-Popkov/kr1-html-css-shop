@@ -3,15 +3,26 @@
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <title>Каталог ёлок — Тихий лес</title>
+    <title>Каталог — Пора за ёлкой</title>
     <meta
       name="description"
-      content="Искусственные ёлки: выбор модели, высоты и хвои. Каталог Тихий лес."
+      content="Искусственные ёлки: выбор модели, высоты и хвои. Каталог Пора за ёлкой."
     />
     <link rel="icon" href="images/mark.svg?v=2" type="image/svg+xml" />
-    <link rel="stylesheet" href="css/style.css?v=2" />
+    <link rel="stylesheet" href="css/style.css?v=3" />
     <link rel="stylesheet" href="css/responsive.css?v=2" />
+    <script src="js/data.js" defer></script>
+    <script src="js/accessories.js" defer></script>
     <script src="js/ui.js" defer></script>
+    <script defer src="js/search-index.js"></script>
+    <script src="js/main.js?v=5" defer></script>
+  <script src="js/theme.js"></script>
+    <link rel="stylesheet" href="css/storefront.css">
+    <link rel="stylesheet" href="css/typography.css?v=2">
+  <script src="js/cart.js?v=3" defer></script>
+  <script defer src="js/search.js?v=2"></script>
+    <link rel="stylesheet" href="css/shopping.css?v=2">
+    <script src="js/favorites.js" defer></script>
   </head>
   <body id="top">
     <a class="skip-link" href="#main">К основному содержимому</a>
@@ -19,49 +30,82 @@
       <div class="shell site-header__inner">
         <a class="brand" href="index.html"
           ><img src="images/mark.svg?v=2" width="32" height="40" alt="" /><span
-            >ТИХИЙ ЛЕС<small>ИСКУССТВЕННЫЕ ЁЛКИ</small></span
+            >Пора за ёлкой<small>ИСКУССТВЕННЫЕ ЁЛКИ</small></span
           ></a
         >
         <nav class="site-nav" aria-label="Основная навигация">
-          <a href="catalog.html" aria-current="page">Ёлки</a
+          <a href="catalog.html" aria-current="page">Каталог</a
           ><a href="guide.html">Как выбрать</a
           ><a href="delivery.html">Доставка</a
           ><a href="contacts.html">Контакты</a>
         </nav>
-        <a class="header-order" href="order.html"
-          >Выбрать размер <span class="sprig-icon" aria-hidden="true"></span
-        ></a>
+        <div class="store-tools"><button class="search-open" type="button" aria-label="Поиск по магазину" aria-haspopup="dialog"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><circle cx="10" cy="10" r="6.5"/><path d="m15 15 6 6"/></svg></button><a class="saved-link" href="favorites.html" aria-label="Избранное" title="Избранное">♡</a><a class="bag-open" href="cart.html">Корзина <span>0</span></a><a href="account.html">Кабинет</a><button id="theme-switch" type="button" aria-label="Тёмная тема" title="Сменить тему">☾</button></div>
       </div>
     </header>
     <main id="main" tabindex="-1">
       <section class="shell page-heading">
-        <p class="eyebrow">12 МОДЕЛЕЙ · НЕСКОЛЬКО РАЗМЕРОВ</p>
-        <h1>Ваша ёлка где-то здесь.</h1>
+
+        <h1>Ёлки и декор</h1>
         <p class="lead">
-          От компактной зелёной классики до заснеженной ели с тёплыми огнями.
+          Искусственные ёлки, гирлянды и украшения для дома.
         </p>
       </section>
       <div class="shell catalog-layout section">
         <aside class="catalog-filters">
-          <h2>Выберите настроение</h2>
-          <a href="#collection">Все модели <span>12</span></a
-          ><a href="#snow-collection">Со снегом <span>3</span></a
-          ><a href="#light-collection">С огнями <span>2</span></a>
-          <hr />
-          <p>Не знаете, с чего начать?</p>
-          <a class="text-link" href="guide.html"
-            >Открыть гид <span class="sprig-icon" aria-hidden="true"></span
-          ></a>
-          <p class="small">
-            Внутри карточки можно выбрать высоту и увидеть цену каждого размера.
-          </p>
-        </aside>
+<form class="catalog-tools" id="catalog-tools" role="search">
+              <div class="field">
+                <label for="tree-search">Найти товар</label
+                ><input
+                  id="tree-search"
+                  type="search"
+                  name="search"
+                  placeholder="Название, хвоя, высота…"
+                />
+              </div>
+              <div class="field">
+                <label for="tree-material">Хвоя</label
+                ><select id="tree-material" name="material">
+                  <option value="">Любая</option>
+                  <option value="Литая">Литая</option>
+                  <option value="Литая + ПВХ">Литая + ПВХ</option>
+                </select>
+              </div>
+              <div class="field">
+                <label for="tree-sort">Порядок</label
+                ><select id="tree-sort" name="sort">
+                  <option value="default">По коллекции</option>
+                  <option value="asc">Сначала дешевле</option>
+                  <option value="desc">Сначала дороже</option>
+                </select>
+              </div>
+              <button class="button" type="reset">Сбросить выбор</button>
+            </form>
+<h2>Категории</h2><div class="mood-group">
+<button data-category="all" aria-pressed="true">Все товары <span>20</span></button>
+<button data-category="trees" aria-pressed="false">Ёлки <span>12</span></button>
+<button data-category="snow" aria-pressed="false">Со снегом <span>3</span></button>
+<button data-category="led" aria-pressed="false">С огнями <span>2</span></button>
+<button data-category="garlands" aria-pressed="false">Гирлянды <span>2</span></button>
+<button data-category="wreaths" aria-pressed="false">Венки <span>2</span></button>
+<button data-category="ornaments" aria-pressed="false">Ёлочные украшения <span>2</span></button>
+<button data-category="figures" aria-pressed="false">Фигурки и декор <span>2</span></button></div>
+</aside>
         <div>
           <section id="collection">
-            <div class="catalog-top">
-              <h2>Вся коллекция</h2>
-              <span>12 моделей</span>
-            </div>
+
+            <p id="catalog-count" role="status">Найдено 12 моделей</p>
+            <p id="catalog-empty" class="catalog-empty" hidden>
+              Подходящей модели нет. Попробуйте другое название или тип хвои.
+            </p>
+
+            <template id="catalog-item">
+              <article class="product-card">
+                <a class="product-card__photo"><img width="480" height="640" loading="lazy"></a>
+                <div class="product-card__body"><p class="eyebrow"></p><h3><a></a></h3>
+                  <p class="product-card__sizes"></p><div class="product-card__bottom"></div>
+                </div>
+              </article>
+            </template>
             <div class="products-grid">
               <article
                 class="product-card"
@@ -217,7 +261,7 @@
                 data-snow="false"
                 data-led="false"
                 data-price="4900"
-                data-name="стройная"
+                id="slim" data-name="стройная"
               >
                 <a class="product-card__photo" href="products/slim.html"
                   ><img
@@ -234,8 +278,8 @@
                   /><span class="tag">Литая + ПВХ</span></a
                 >
                 <div class="product-card__body">
-                  <p class="eyebrow">Литая + ПВХ хвоя</p>
                   <h3><a href="products/slim.html">Стройная</a></h3>
+                  <p class="slim-feature">Узкая крона для небольших комнат</p>
                   <p class="product-card__sizes">150 / 180 / 210 / 240 см</p>
                   <div class="product-card__bottom">
                     <strong>от 4 900 ₽</strong
@@ -511,57 +555,46 @@
               </article>
             </div>
           </section>
-          <section class="collection-note" id="snow-collection">
-            <h2>Для снежной истории</h2>
-            <p>
-              Выберите «Заснеженную», «Иней» или «Заснеженную LED»: три разных
-              силуэта для зимнего интерьера.
-            </p>
-            <a class="text-link" href="products/snow.html"
-              >Рассмотреть заснеженную
-              <span class="sprig-icon" aria-hidden="true"></span
-            ></a>
-          </section>
-          <section class="collection-note" id="light-collection">
-            <h2>Огни уже на месте</h2>
-            <p>
-              «Сияние LED» и «Заснеженная LED» — варианты со встроенной
-              подсветкой.
-            </p>
-            <a class="text-link" href="products/glow.html"
-              >Посмотреть Сияние LED
-              <span class="sprig-icon" aria-hidden="true"></span
-            ></a>
-          </section>
+
+
         </div>
       </div>
     </main>
     <footer class="site-footer">
       <div class="shell footer-grid">
-        <div>
-          <a class="brand brand--footer" href="index.html">ТИХИЙ ЛЕС</a>
-          <p>Чтобы дома было<br />чуть больше волшебства.</p>
+        <div class="footer-intro">
+          <a class="brand brand--footer" href="index.html"><img src="images/mark.svg" width="36" height="36" alt="">Пора за ёлкой</a>
+          <p>Искусственные ёлки для дома.</p>
         </div>
-        <nav aria-label="Навигация в подвале">
-          <a href="catalog.html" aria-current="page">Ёлки</a
-          ><a href="guide.html">Как выбрать</a
-          ><a href="delivery.html">Доставка</a
-          ><a href="contacts.html">Контакты</a>
+        <nav aria-label="Коллекция в подвале">
+          <h2>Коллекция</h2>
+          <a href="catalog.html?category=trees">Все ёлки</a>
+          <a href="catalog.html?category=snow">Со снегом</a>
+          <a href="catalog.html?category=led">С огнями</a>
         </nav>
-        <div>
-          <p class="eyebrow">ОСТАЛИСЬ ВОПРОСЫ?</p>
-          <a href="contacts.html"
-            >Поможем выбрать ёлку
-            <span class="sprig-icon" aria-hidden="true"></span
-          ></a>
-          <p>Учебный магазин.<br />Заявки демонстрационные.</p>
-        </div>
+        <nav aria-label="Покупателям в подвале">
+          <h2>Покупателям</h2>
+          <a href="guide.html">Как выбрать ёлку</a>
+          <a href="delivery.html">Доставка</a>
+          <a href="order.html">Оформить заказ</a>
+          <a href="account.html">Личный кабинет</a>
+        </nav>
+        <nav aria-label="Контакты в подвале">
+          <h2>Контакты</h2>
+          <a href="https://yandex.ru/maps/?text=%D0%9C%D0%BE%D1%81%D0%BA%D0%B2%D0%B0%2C%20%D1%83%D0%BB%D0%B8%D1%86%D0%B0%20%D0%91%D0%B0%D1%80%D0%BA%D0%BB%D0%B0%D1%8F%2C%208" target="_blank" rel="noopener noreferrer">ТЦ «Горбушка», ул. Барклая, 8</a>
+          <div class="contact-phone"><a href="tel:+79532735586">+7 (953) 273-55-86</a><small>Ежедневно с 10:00 до 20:00 по Москве</small></div>
+          <a href="mailto:hello@quiet-forest.example">hello@quiet-forest.example</a>
+          <a href="https://vk.ru/id331658652" target="_blank" rel="noopener noreferrer"><img src="images/vk.svg" width="16" height="16" alt="">Написать в VK</a>
+          <a href="https://t.me/artemi_daa" target="_blank" rel="noopener noreferrer"><img src="images/telegram.svg" width="16" height="16" alt="">Написать в Telegram</a>
+          <a href="contacts.html#about">О магазине</a>
+          <a href="contacts.html#location">Как добраться</a>
+        </nav>
       </div>
       <div class="shell footer-bottom">
-        <span>© 2026 Тихий лес · Попков А. В.</span
-        ><a href="contacts.html#privacy">О данных</a><a href="#top">Наверх ↑</a>
+        <span>© 2026 Пора за ёлкой</span>
+        <a href="contacts.html#privacy">О данных</a>
       </div>
     </footer>
-    <a class="to-top" href="#top" aria-label="Вернуться наверх">↑</a>
+
   </body>
 </html>

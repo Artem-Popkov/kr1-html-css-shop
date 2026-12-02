@@ -3,15 +3,27 @@
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <title>Иней — Тихий лес</title>
+    <title>Иней — Пора за ёлкой</title>
     <meta
       name="description"
-      content="Искусственные ёлки: выбор модели, высоты и хвои. Каталог Тихий лес."
+      content="Искусственные ёлки: выбор модели, высоты и хвои. Каталог Пора за ёлкой."
     />
     <link rel="icon" href="../images/mark.svg?v=2" type="image/svg+xml" />
-    <link rel="stylesheet" href="../css/style.css?v=2" />
+    <link rel="stylesheet" href="../css/style.css?v=3" />
     <link rel="stylesheet" href="../css/responsive.css?v=2" />
+    <script src="../js/data.js" defer></script>
+    <script src="../js/accessories.js" defer></script>
     <script src="../js/ui.js" defer></script>
+    <script defer src="../js/search-index.js"></script>
+    <script src="../js/main.js" defer></script>
+  <script src="../js/theme.js"></script>
+    <link rel="stylesheet" href="../css/storefront.css">
+    <link rel="stylesheet" href="../css/typography.css?v=2">
+  <script src="../js/cart.js?v=3" defer></script>
+  <script defer src="../js/search.js?v=2"></script>
+    <script defer src="../js/detail-photos.js"></script>
+    <link rel="stylesheet" href="../css/shopping.css">
+    <script src="../js/favorites.js" defer></script>
   </head>
   <body id="top">
     <a class="skip-link" href="#main">К основному содержимому</a>
@@ -23,17 +35,15 @@
             width="32"
             height="40"
             alt=""
-          /><span>ТИХИЙ ЛЕС<small>ИСКУССТВЕННЫЕ ЁЛКИ</small></span></a
+          /><span>Пора за ёлкой<small>ИСКУССТВЕННЫЕ ЁЛКИ</small></span></a
         >
         <nav class="site-nav" aria-label="Основная навигация">
-          <a href="../catalog.html" aria-current="page">Ёлки</a
+          <a href="../catalog.html" aria-current="page">Каталог</a
           ><a href="../guide.html">Как выбрать</a
           ><a href="../delivery.html">Доставка</a
           ><a href="../contacts.html">Контакты</a>
         </nav>
-        <a class="header-order" href="../order.html"
-          >Выбрать размер <span class="sprig-icon" aria-hidden="true"></span
-        ></a>
+        <div class="store-tools"><button class="search-open" type="button" aria-label="Поиск по магазину" aria-haspopup="dialog"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><circle cx="10" cy="10" r="6.5"/><path d="m15 15 6 6"/></svg></button><a class="saved-link" href="../favorites.html" aria-label="Избранное" title="Избранное">♡</a><a class="bag-open" href="../cart.html">Корзина <span>0</span></a><a href="../account.html">Кабинет</a><button id="theme-switch" type="button" aria-label="Тёмная тема" title="Сменить тему">☾</button></div>
       </div>
     </header>
     <main id="main" tabindex="-1">
@@ -41,7 +51,7 @@
         <a href="../index.html">Главная</a><span>/</span
         ><a href="../catalog.html">Каталог</a><span>/</span><span>Иней</span>
       </div>
-      <section class="shell product-detail section">
+      <section class="shell product-detail section" data-model="frost">
         <div class="product-visual">
           <img
             src="../images/trees/frost-480.webp"
@@ -54,20 +64,24 @@
             width="480"
             height="640"
             fetchpriority="high"
-          /><span class="product-visual__caption"
-            >Рассмотрите силуэт, а затем выберите свой размер</span
-          >
+          /><div class="detail-photos" role="group" aria-label="Фотографии модели">
+            <button type="button" data-photo="../images/trees/frost-480.webp" aria-pressed="true"><img width="45" height="45" loading="lazy" alt="" src="../images/trees/frost-240.webp"><span>Ёлка целиком</span></button>
+            <button type="button" data-photo="../images/trees/details/frost-branch.webp" aria-pressed="false"><img width="45" height="45" loading="lazy" alt="" src="../images/trees/details/frost-branch.webp"><span>Хвоя</span></button>
+          </div>
         </div>
         <div class="product-copy">
           <p class="eyebrow">СНЕЖНАЯ КОЛЛЕКЦИЯ</p>
           <h1>Иней</h1>
           <p class="lead">
-            Выразительный заснеженный силуэт для просторной комнаты.
+            Густые заснеженные ветви образуют плотные ярусы. На крупном плане видно белое покрытие и тёмные участки хвои между ветками. Хвоя полностью литая.
           </p>
-          <div class="product-facts">
-            <span>Литая хвоя</span><span>Без подсветки</span>
-          </div>
-          <fieldset class="size-picker">
+          <dl class="product-facts">
+            <div><dt>Хвоя</dt><dd>Литая</dd></div>
+            <div><dt>Подсветка</dt><dd>Нет</dd></div>
+          <div><dt>Страна производства</dt><dd>Беларусь</dd></div>
+            <div><dt>Гарантия магазина</dt><dd>5 лет</dd></div>
+          </dl>
+          <fieldset class="size-picker" id="choose-height">
             <legend>Выберите высоту</legend>
             <div class="size-options">
               <div class="size-choice">
@@ -111,41 +125,41 @@
           </fieldset>
           <div class="variant-panel" data-size="180">
             <p class="price">13 900 ₽</p>
-            <p class="small">Высота 180 см · диаметр около 108 см</p>
+            <p class="small">Высота 180 см · ширина по веткам около 108 см</p>
             <a
               class="button button--wide"
               href="../order.html?model=frost&amp;height=180"
-              >Выбрать эту ёлку
+              >Купить в один клик
               <span class="sprig-icon" aria-hidden="true"></span
             ></a>
           </div>
           <div class="variant-panel" data-size="210">
             <p class="price">16 100 ₽</p>
-            <p class="small">Высота 210 см · диаметр около 126 см</p>
+            <p class="small">Высота 210 см · ширина по веткам около 126 см</p>
             <a
               class="button button--wide"
               href="../order.html?model=frost&amp;height=210"
-              >Выбрать эту ёлку
+              >Купить в один клик
               <span class="sprig-icon" aria-hidden="true"></span
             ></a>
           </div>
           <div class="variant-panel" data-size="240">
             <p class="price">18 400 ₽</p>
-            <p class="small">Высота 240 см · диаметр около 144 см</p>
+            <p class="small">Высота 240 см · ширина по веткам около 144 см</p>
             <a
               class="button button--wide"
               href="../order.html?model=frost&amp;height=240"
-              >Выбрать эту ёлку
+              >Купить в один клик
               <span class="sprig-icon" aria-hidden="true"></span
             ></a>
           </div>
           <div class="variant-panel" data-size="270">
             <p class="price">20 700 ₽</p>
-            <p class="small">Высота 270 см · диаметр около 162 см</p>
+            <p class="small">Высота 270 см · ширина по веткам около 162 см</p>
             <a
               class="button button--wide"
               href="../order.html?model=frost&amp;height=270"
-              >Выбрать эту ёлку
+              >Купить в один клик
               <span class="sprig-icon" aria-hidden="true"></span
             ></a>
           </div>
@@ -164,72 +178,14 @@
             </p>
           </details>
           <details class="product-more">
-            <summary>Доставка и заявка</summary>
+            <summary>Доставка и оформление</summary>
             <p>
-              Выберите модель и размер, затем заполните демонстрационную заявку.
+              Выберите модель и размер, затем укажите способ получения.
               Оплата и настоящая отправка заказа не выполняются.
             </p>
             <a href="../delivery.html">Подробнее о доставке</a>
           </details>
         </div>
-      </section>
-      <section class="shell section">
-        <div class="section-heading">
-          <div>
-            <p class="eyebrow">ВСЁ В ДЕТАЛЯХ</p>
-            <h2>Размер имеет значение.</h2>
-          </div>
-        </div>
-        <div
-          class="table-wrapper"
-          tabindex="0"
-          role="region"
-          aria-label="Таблица размеров ёлки Иней"
-        >
-          <table>
-            <caption>
-              Размеры и цены модели «Иней»
-            </caption>
-            <thead>
-              <tr>
-                <th scope="col">Высота</th>
-                <th scope="col">Диаметр</th>
-                <th scope="col">Цена</th>
-                <th scope="col">Комплектация</th>
-              </tr>
-            </thead>
-            <tbody>
-              <tr>
-                <th scope="row">180 см</th>
-                <td>около 108 см</td>
-                <td>13 900 ₽</td>
-                <td>Подставка и секции</td>
-              </tr>
-              <tr>
-                <th scope="row">210 см</th>
-                <td>около 126 см</td>
-                <td>16 100 ₽</td>
-                <td>Подставка и секции</td>
-              </tr>
-              <tr>
-                <th scope="row">240 см</th>
-                <td>около 144 см</td>
-                <td>18 400 ₽</td>
-                <td>Подставка и секции</td>
-              </tr>
-              <tr>
-                <th scope="row">270 см</th>
-                <td>около 162 см</td>
-                <td>20 700 ₽</td>
-                <td>Подставка и секции</td>
-              </tr>
-            </tbody>
-          </table>
-        </div>
-        <p class="small">
-          Перед установкой измерьте свободное место с учётом украшений.
-          Фотография показывает модель, а не точный масштаб каждого размера.
-        </p>
       </section>
       <section class="shell section">
         <div class="section-heading">
@@ -392,31 +348,39 @@
     </main>
     <footer class="site-footer">
       <div class="shell footer-grid">
-        <div>
-          <a class="brand brand--footer" href="../index.html">ТИХИЙ ЛЕС</a>
-          <p>Чтобы дома было<br />чуть больше волшебства.</p>
+        <div class="footer-intro">
+          <a class="brand brand--footer" href="../index.html"><img src="../images/mark.svg" width="36" height="36" alt="">Пора за ёлкой</a>
+          <p>Искусственные ёлки для дома.</p>
         </div>
-        <nav aria-label="Навигация в подвале">
-          <a href="../catalog.html" aria-current="page">Ёлки</a
-          ><a href="../guide.html">Как выбрать</a
-          ><a href="../delivery.html">Доставка</a
-          ><a href="../contacts.html">Контакты</a>
+        <nav aria-label="Коллекция в подвале">
+          <h2>Коллекция</h2>
+          <a href="../catalog.html?category=trees">Все ёлки</a>
+          <a href="../catalog.html?category=snow">Со снегом</a>
+          <a href="../catalog.html?category=led">С огнями</a>
         </nav>
-        <div>
-          <p class="eyebrow">ОСТАЛИСЬ ВОПРОСЫ?</p>
-          <a href="../contacts.html"
-            >Поможем выбрать ёлку
-            <span class="sprig-icon" aria-hidden="true"></span
-          ></a>
-          <p>Учебный магазин.<br />Заявки демонстрационные.</p>
-        </div>
+        <nav aria-label="Покупателям в подвале">
+          <h2>Покупателям</h2>
+          <a href="../guide.html">Как выбрать ёлку</a>
+          <a href="../delivery.html">Доставка</a>
+          <a href="../order.html">Оформить заказ</a>
+          <a href="../account.html">Личный кабинет</a>
+        </nav>
+        <nav aria-label="Контакты в подвале">
+          <h2>Контакты</h2>
+          <a href="https://yandex.ru/maps/?text=%D0%9C%D0%BE%D1%81%D0%BA%D0%B2%D0%B0%2C%20%D1%83%D0%BB%D0%B8%D1%86%D0%B0%20%D0%91%D0%B0%D1%80%D0%BA%D0%BB%D0%B0%D1%8F%2C%208" target="_blank" rel="noopener noreferrer">ТЦ «Горбушка», ул. Барклая, 8</a>
+          <div class="contact-phone"><a href="tel:+79532735586">+7 (953) 273-55-86</a><small>Ежедневно с 10:00 до 20:00 по Москве</small></div>
+          <a href="mailto:hello@quiet-forest.example">hello@quiet-forest.example</a>
+          <a href="https://vk.ru/id331658652" target="_blank" rel="noopener noreferrer"><img src="../images/vk.svg" width="16" height="16" alt="">Написать в VK</a>
+          <a href="https://t.me/artemi_daa" target="_blank" rel="noopener noreferrer"><img src="../images/telegram.svg" width="16" height="16" alt="">Написать в Telegram</a>
+          <a href="../contacts.html#about">О магазине</a>
+          <a href="../contacts.html#location">Как добраться</a>
+        </nav>
       </div>
       <div class="shell footer-bottom">
-        <span>© 2026 Тихий лес · Попков А. В.</span
-        ><a href="../contacts.html#privacy">О данных</a
-        ><a href="#top">Наверх ↑</a>
+        <span>© 2026 Пора за ёлкой</span>
+        <a href="../contacts.html#privacy">О данных</a>
       </div>
     </footer>
-    <a class="to-top" href="#top" aria-label="Вернуться наверх">↑</a>
+
   </body>
 </html>
