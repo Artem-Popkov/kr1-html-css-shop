@@ -32,7 +32,7 @@
         ></a>
       </div>
     </header>
-    <main id="main">
+    <main id="main" tabindex="-1">
       <section class="shell page-heading">
         <p class="eyebrow">ПОЧТИ ДОМА</p>
         <h1>Сохраните своё настроение.</h1>
@@ -133,7 +133,7 @@
         <aside class="order-aside">
           <p class="eyebrow">ВЫ ВЫБРАЛИ</p>
           <h2 id="order-model-name">Ваша ёлка</h2>
-          <p id="order-size-note"></p>
+          <p id="order-size-note" role="status"></p>
           <p class="small">
             Стоимость выбранного размера указана в карточке товара. Доставка не
             включена.
@@ -148,6 +148,7 @@
         class="order-dialog"
         id="order-dialog"
         aria-labelledby="dialog-title"
+        aria-describedby="order-result"
       >
         <button
           class="dialog-close"
@@ -158,7 +159,7 @@
         </button>
         <p class="eyebrow">ВСЁ ПОЛУЧИЛОСЬ</p>
         <h2 id="dialog-title">Заявка проверена.</h2>
-        <p id="order-result"></p>
+        <p id="order-result" role="status"></p>
         <p>Это демонстрация: заказ не отправлен, деньги не списаны.</p>
         <button class="button" type="button" data-close-dialog>
           Продолжить выбор
