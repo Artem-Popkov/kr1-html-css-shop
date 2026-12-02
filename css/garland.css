@@ -48,9 +48,17 @@
   transform-box: fill-box;
   transform-origin: center;
 }
+.tree-topper {
+  position: absolute;
+  z-index: 51;
+  width: 0;
+  height: auto;
+  transform: translate(-50%, -50%);
+  pointer-events: none;
+}
 .star-body {
   fill: #ffdd82;
-  stroke: #fff2c9;
+  stroke: #b27c29;
   stroke-width: 1.2;
   filter: drop-shadow(0 0 5px #ffd271) drop-shadow(0 0 14px #e9b64b);
 }
@@ -81,14 +89,14 @@
 }
 @media (prefers-reduced-motion: no-preference) {
   .is-lights-ready .spiral-wire {
-    animation: spiral-unroll 5.8s 0.15s linear forwards;
+    animation: spiral-unroll 1.10s 0.025s linear forwards;
   }
   .is-lights-ready .garland-bulb {
-    animation: bulb-wake 0.9s ease-out both;
+    animation: bulb-wake 0.26s ease-out both;
     animation-delay: var(--light-delay);
   }
   .is-lights-ready .hero-star {
-    animation: star-wake 1.6s 6.1s ease-out both;
+    animation: star-wake 0.41s 1.30s ease-out both;
   }
   @keyframes spiral-unroll {
     to {
@@ -122,7 +130,7 @@
   .hero.is-lights-ready .garland-bulb {
     opacity: var(--bulb-strength);
   }
-  .hero.is-lights-ready .hero-star {
+  .tree-topper.is-lights-ready .hero-star {
     opacity: 1;
   }
   .hero.is-lights-ready .spiral-wire {
